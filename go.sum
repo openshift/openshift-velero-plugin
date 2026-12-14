@@ -377,8 +377,8 @@ github.com/keybase/go-keychain v0.0.1 h1:way+bWYa6lDppZoZcgMbYsvC7GxljxrskdNInRt
 github.com/keybase/go-keychain v0.0.1/go.mod h1:PdEILRW3i9D8JcdM+FmY6RwkHGnhHxXwkPPMeUgOK1k=
 github.com/kisielk/errcheck v1.5.0/go.mod h1:pFxgyoBC7bSaBwPgfKdkLd5X25qrDl4LWUI2bnpBCr8=
 github.com/kisielk/gotool v1.0.0/go.mod h1:XhKaO+MFFWcvkIS/tQcRk01m1F5IRFswLeQ+oQHNcck=
-github.com/klauspost/compress v1.18.7 h1:aUyZsS4kH3QTKurYhAOwAHxllVPnOthb3vPfnF1Ehjw=
-github.com/klauspost/compress v1.18.7/go.mod h1:cwPg85FWrGar70rWktvGQj8/hthj3wpl0PGDogxkrSQ=
+github.com/klauspost/compress v1.20.2 h1:v5tiZvm1KGLyg5d5oXdXe3lsSPrbEUiKoXGia//I7Qo=
+github.com/klauspost/compress v1.20.2/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
 github.com/klauspost/pgzip v1.2.6 h1:8RXeL5crjEUFnR2/Sn6GJNWtSQ3Dk8pq4CL3jvdDyjU=
 github.com/klauspost/pgzip v1.2.6/go.mod h1:Ch1tH69qFZu15pkjo5kYi6mth2Zzwzt50oCQKQE9RUs=
 github.com/konsorten/go-windows-terminal-sequences v1.0.1/go.mod h1:T0+1ngSBFLxvqU3pZ+m/2kptfBszLMUkC4ZK/EgS/cQ=
@@ -465,10 +465,10 @@ github.com/openshift/docker-distribution/v3 v3.0.0-20250403075108-ac5742e896d4 h
 github.com/openshift/docker-distribution/v3 v3.0.0-20250403075108-ac5742e896d4/go.mod h1:+fqBJ4vPYo4Uu1ZE4d+bUtTLRXfdSL3NvCZIZ9GHv58=
 github.com/openshift/library-go v0.0.0-20231030114140-33085da695c8 h1:mHH2dYxSr6EB/UrAOUwvuGJPZ/cay0lhDaPB3Nplbhw=
 github.com/openshift/library-go v0.0.0-20231030114140-33085da695c8/go.mod h1:ZFwNwC3opc/7aOvzUbU95zp33Lbxet48h80ryH3p6DY=
-github.com/openshift/oadp-operator v1.0.2-0.20261125100235-3f84065537ba h1:BvpiuV1ugh6vDJyXvfT9WeuCPkq+WX9Yoxs+2YHDnp4=
-github.com/openshift/oadp-operator v1.0.2-0.20261125100235-3f84065537ba/go.mod h1:P5BLG+xHfbde0DLXb+BQ7pY5xjb6cFqgfMCLPSrroj8=
-github.com/openshift/velero v0.10.2-0.20261124172115-552ff5870b31 h1:kYHTglY9UUey0IsmkGpT48AyiO0Kv9mRtd71Q7JRbX0=
-github.com/openshift/velero v0.10.2-0.20261124172115-552ff5870b31/go.mod h1:p4ZJ0d/D0Lw4PH9YzvSDir9ruIg3V9B7MUW6uGBM1xk=
+github.com/openshift/oadp-operator v1.0.2-0.20261214090025-91f55c6dcf17 h1:XWKjkFfn557plAAJFz8vQSWAkNabqoBT0O7eNDQik4U=
+github.com/openshift/oadp-operator v1.0.2-0.20261214090025-91f55c6dcf17/go.mod h1:6dgNUM2cNMdCGRyRB1MY6z6aYK5vCrGynQcpFJwALbc=
+github.com/openshift/velero v0.10.2-0.20261211155450-a552444dc44a h1:KlatpLjQdPC3TbVkSz5YtFHteYpV4wL2swDxw1PGC5c=
+github.com/openshift/velero v0.10.2-0.20261211155450-a552444dc44a/go.mod h1:p4ZJ0d/D0Lw4PH9YzvSDir9ruIg3V9B7MUW6uGBM1xk=
 github.com/ostreedev/ostree-go v0.0.0-20210805093236-719684c64e4f h1:/UDgs8FGMqwnHagNDPGOlts35QkhAZ8by3DR7nMih7M=
 github.com/ostreedev/ostree-go v0.0.0-20210805093236-719684c64e4f/go.mod h1:J6OG6YJVEWopen4avK3VNQSnALmmjvniMmni/YFYAwc=
 github.com/otiai10/copy v1.14.0 h1:dCI/t1iTdYGtkvCuBG2BgR6KZa83PTclw4U5n2wAllU=
