@@ -3,7 +3,7 @@ package imagecopy
 import (
 	"testing"
 
-	"github.com/containers/image/v5/copy"
+	"go.podman.io/image/v5/copy"
 	"github.com/go-logr/logr"
 	imagev1API "github.com/openshift/api/image/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"

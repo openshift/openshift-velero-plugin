@@ -6,7 +6,7 @@ import (
 	"fmt"
 
 	"github.com/bombsimon/logrusr/v3"
-	"github.com/containers/image/v5/copy"
+	"go.podman.io/image/v5/copy"
 	"github.com/konveyor/openshift-velero-plugin/velero-plugins/common"
 	"github.com/konveyor/openshift-velero-plugin/velero-plugins/imagecopy"
 	"github.com/migtools/udistribution/pkg/image/udistribution"
