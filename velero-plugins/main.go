@@ -33,7 +33,7 @@ import (
 	"github.com/konveyor/openshift-velero-plugin/velero-plugins/statefulset"
 	apisecurity "github.com/openshift/api/security/v1"
 	"github.com/sirupsen/logrus"
-	veleroplugin "github.com/vmware-tanzu/velero/pkg/plugin/framework"
+	veleroplugin "github.com/velero-io/velero/pkg/plugin/framework"
 )
 
 func main() {

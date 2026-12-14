@@ -1,12 +1,12 @@
 package common
 
 import (
-	"github.com/vmware-tanzu/velero/pkg/util/collections"
+	"github.com/velero-io/velero/pkg/util/collections"
 	"k8s.io/apimachinery/pkg/labels"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 )
 
-// Snippets from https://github.com/vmware-tanzu/velero/blob/main/internal/hook/item_hook_handler.go
+// Snippets from https://github.com/velero-io/velero/blob/main/internal/hook/item_hook_handler.go
 
 type ResourceHookSelector struct {
 	Namespaces    *collections.IncludesExcludes

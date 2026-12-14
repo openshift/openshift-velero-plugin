@@ -2,7 +2,7 @@ package imagetag
 
 import (
 	"github.com/sirupsen/logrus"
-	"github.com/vmware-tanzu/velero/pkg/plugin/velero"
+	"github.com/velero-io/velero/pkg/plugin/velero"
 )
 
 // RestorePlugin is a restore item action plugin for Velero
