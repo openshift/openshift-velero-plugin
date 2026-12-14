@@ -12,7 +12,7 @@ import (
 	"github.com/migtools/udistribution/pkg/image/udistribution"
 	imagev1API "github.com/openshift/api/image/v1"
 	"github.com/sirupsen/logrus"
-	"github.com/vmware-tanzu/velero/pkg/plugin/velero"
+	"github.com/velero-io/velero/pkg/plugin/velero"
 )
 
 // MyRestorePlugin is a restore item action plugin for Velero

@@ -8,7 +8,7 @@ import (
 	apisecurity "github.com/openshift/api/security/v1"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/vmware-tanzu/velero/pkg/plugin/velero"
+	"github.com/velero-io/velero/pkg/plugin/velero"
 )
 
 func TestRestorePluginAppliesTo(t *testing.T) {

@@ -6,7 +6,7 @@ import (
 	"github.com/konveyor/openshift-velero-plugin/velero-plugins/util/test"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/vmware-tanzu/velero/pkg/plugin/velero"
+	"github.com/velero-io/velero/pkg/plugin/velero"
 )
 
 func TestRestorePluginAppliesTo(t *testing.T) {
