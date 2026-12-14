@@ -39,7 +39,6 @@ require (
 	cloud.google.com/go/monitoring v1.27.0 // indirect
 	cloud.google.com/go/storage v1.62.3 // indirect
 	cloud.google.com/go/trace v1.14.0 // indirect
-	cyphar.com/go-pathrs v0.2.1 // indirect
 	dario.cat/mergo v1.0.2 // indirect
 	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.22.0 // indirect
 	github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.13.1 // indirect
@@ -251,3 +250,5 @@ exclude github.com/kcp-dev/kcp/sdk v0.0.0-00010101000000-000000000000
 replace github.com/distribution/distribution/v3 => github.com/openshift/docker-distribution/v3 v3.0.0-20250120104846-a24972526437
 
 replace github.com/velero-io/velero => github.com/openshift/velero v0.10.2-0.20261207120343-ae5f22326f18
+
+replace github.com/cyphar/filepath-securejoin => github.com/cyphar/filepath-securejoin v0.5.1
