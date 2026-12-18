@@ -1,4 +1,4 @@
-FROM brew.registry.redhat.io/rh-osbs/openshift-golang-builder:rhel_9_golang_1.25 AS builder
+FROM brew.registry.redhat.io/rh-osbs/openshift-golang-builder:rhel_9_golang_1.26 AS builder
 COPY . /app-root
 RUN mkdir -p /workspace/src/github.com/konveyor/openshift-velero-plugin
 RUN mv /app-root/* /workspace/src/github.com/konveyor/openshift-velero-plugin
