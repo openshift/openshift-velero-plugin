@@ -2,6 +2,10 @@ package imagestream
 
 import (
 	"fmt"
+	"net"
+	"net/url"
+	"strconv"
+	"strings"
 
 	oadpv1alpha1 "github.com/openshift/oadp-operator/api/v1alpha1"
 	oadpCreds "github.com/openshift/oadp-operator/pkg/credentials"
@@ -22,6 +26,7 @@ const (
 	RegistryStorageS3RegionendpointEnvVarKey        = "REGISTRY_STORAGE_S3_REGIONENDPOINT"
 	RegistryStorageS3RootdirectoryEnvVarKey         = "REGISTRY_STORAGE_S3_ROOTDIRECTORY"
 	RegistryStorageS3SkipverifyEnvVarKey            = "REGISTRY_STORAGE_S3_SKIPVERIFY"
+	RegistryStorageS3ForcepathstyleEnvVarKey        = "REGISTRY_STORAGE_S3_FORCEPATHSTYLE"
 	// Azure registry env vars
 	RegistryStorageAzureContainerEnvVarKey       = "REGISTRY_STORAGE_AZURE_CONTAINER"
 	RegistryStorageAzureAccountnameEnvVarKey     = "REGISTRY_STORAGE_AZURE_ACCOUNTNAME"
@@ -121,6 +126,17 @@ func getRegistryEnvVars(bsl *velerov1.BackupStorageLocation) ([]corev1.EnvVar, e
 	return envVars, nil
 }
 
+// requiresPathStyle reports whether the bucket cannot be used as a host name prefix of the endpoint.
+// velero-plugin-for-aws (AWS SDK v2) falls back to path-style in these cases, but the registry
+// storage driver (AWS SDK v1) does not.
+func requiresPathStyle(endpoint, bucket string) bool {
+	if strings.Contains(bucket, ".") {
+		return true
+	}
+	u, err := url.Parse(endpoint)
+	return err == nil && net.ParseIP(u.Hostname()) != nil
+}
+
 func getAWSRegistryEnvVars(bsl *velerov1.BackupStorageLocation) ([]corev1.EnvVar, error) {
 	// if region is not set in bsl, then get it from bucket
 	if bsl.Spec.Config == nil {
@@ -160,6 +176,20 @@ func getAWSRegistryEnvVars(bsl *velerov1.BackupStorageLocation) ([]corev1.EnvVar
 			Name:  RegistryStorageS3SkipverifyEnvVarKey,
 			Value: bsl.Spec.Config[InsecureSkipTLSVerify],
 		},
+	}
+	// The registry storage driver defaults to path-style requests when an endpoint is set,
+	// so pass the BSL setting only when it is present to keep that default.
+	if val := bsl.Spec.Config[S3ForcePathStyle]; val != "" {
+		// Parse like velero-plugin-for-aws and normalize: the driver rejects values such as "1".
+		// The setting has no effect in the driver when there is no endpoint.
+		forcePathStyle, err := strconv.ParseBool(val)
+		if err != nil {
+			return nil, errors.Wrapf(err, "could not parse %s (expected bool)", S3ForcePathStyle)
+		}
+		awsEnvs = append(awsEnvs, corev1.EnvVar{
+			Name:  RegistryStorageS3ForcepathstyleEnvVarKey,
+			Value: strconv.FormatBool(forcePathStyle || requiresPathStyle(bsl.Spec.Config[S3URL], bsl.Spec.StorageType.ObjectStorage.Bucket)),
+		})
 	}
 	// if credential is sts, then add sts specific env vars
 	if bsl.Spec.Config[enableSharedConfig] == "true" {
