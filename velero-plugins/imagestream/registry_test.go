@@ -556,6 +556,79 @@ func Test_getAWSRegistryEnvVars(t *testing.T) {
 	}
 }
 
+func Test_getAWSRegistryEnvVars_s3ForcePathStyle(t *testing.T) {
+	const (
+		dnsEndpoint  = "https://s3.example.com"
+		ipv4Endpoint = "http://192.0.2.10:9000"
+		ipv6Endpoint = "http://[2001:db8::10]:9000"
+	)
+	type testCase struct {
+		name    string
+		value   *string // nil: not set in the BSL
+		s3URL   string
+		bucket  string
+		want    []string // nil: not passed, the driver default is kept
+		wantErr bool
+	}
+	str := func(s string) *string { return &s }
+
+	tests := []testCase{
+		{name: "not set", s3URL: dnsEndpoint, bucket: "test-bucket"},
+		{name: "not set, no endpoint", bucket: "test-bucket"},
+		{name: "not set, IPv4 endpoint", s3URL: ipv4Endpoint, bucket: "test-bucket"},
+		{name: "not set, dots in bucket", s3URL: dnsEndpoint, bucket: "test.bucket"},
+		{name: "empty", value: str(""), s3URL: dnsEndpoint, bucket: "test-bucket"},
+		{name: "false, no endpoint", value: str("false"), bucket: "test-bucket", want: []string{"false"}},
+		{name: "false, IPv4 endpoint uses path-style", value: str("false"), s3URL: ipv4Endpoint, bucket: "test-bucket", want: []string{"true"}},
+		{name: "false, IPv6 endpoint uses path-style", value: str("false"), s3URL: ipv6Endpoint, bucket: "test-bucket", want: []string{"true"}},
+		{name: "false, dots in bucket uses path-style", value: str("false"), s3URL: dnsEndpoint, bucket: "test.bucket", want: []string{"true"}},
+	}
+	// every form accepted by velero-plugin-for-aws is normalized
+	for _, v := range []string{"1", "t", "T", "true", "True", "TRUE"} {
+		tests = append(tests, testCase{name: fmt.Sprintf("valid %q", v), value: str(v), s3URL: dnsEndpoint, bucket: "test-bucket", want: []string{"true"}})
+	}
+	for _, v := range []string{"0", "f", "F", "false", "False", "FALSE"} {
+		tests = append(tests, testCase{name: fmt.Sprintf("valid %q", v), value: str(v), s3URL: dnsEndpoint, bucket: "test-bucket", want: []string{"false"}})
+	}
+	for _, v := range []string{"yes", "no", "on", "off", "2", "-1", "null", "tRue", " ", "true ", "virtual"} {
+		tests = append(tests, testCase{name: fmt.Sprintf("invalid %q", v), value: str(v), s3URL: dnsEndpoint, bucket: "test-bucket", wantErr: true})
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			config := map[string]string{Region: "test-region"}
+			if tt.s3URL != "" {
+				config[S3URL] = tt.s3URL
+			}
+			if tt.value != nil {
+				config[S3ForcePathStyle] = *tt.value
+			}
+			bsl := &velerov1.BackupStorageLocation{
+				Spec: velerov1.BackupStorageLocationSpec{
+					Provider: AWSProvider,
+					Config:   config,
+					StorageType: velerov1.StorageType{
+						ObjectStorage: &velerov1.ObjectStorageLocation{Bucket: tt.bucket},
+					},
+				},
+			}
+			envVars, err := getAWSRegistryEnvVars(bsl)
+			if (err != nil) != tt.wantErr {
+				t.Fatalf("getAWSRegistryEnvVars() error = %v, wantErr %v", err, tt.wantErr)
+			}
+			var got []string
+			for _, envVar := range envVars {
+				if envVar.Name == RegistryStorageS3ForcepathstyleEnvVarKey {
+					got = append(got, envVar.Value)
+				}
+			}
+			if !reflect.DeepEqual(got, tt.want) {
+				t.Errorf("%s = %v, want %v", RegistryStorageS3ForcepathstyleEnvVarKey, got, tt.want)
+			}
+		})
+	}
+}
+
 func Test_getAzureRegistryEnvVars(t *testing.T) {
 	tests := []struct {
 		name                        string
